@@ -110,6 +110,12 @@ class ModuleInstance extends InstanceBase {
 				return 50014
 			case 'D40':
 				return 50014
+			case '25D':
+				return 50014
+			case 'D25':
+				return 50014
+			case 'D90':
+				return 50014
 			case 'custom':
 				return this.config.port
 			default:
@@ -123,15 +129,7 @@ class ModuleInstance extends InstanceBase {
 	}
 
 	setAmpPower(power, type) {
-		let powerType
-		switch (type) {
-			case '5D':
-				powerType = power
-				break
-			default:
-				powerType = !power
-		}
-		this.powerState = powerType
+		this.powerState = !power
 		this.checkFeedbacks('PowerState')
 		this.setVariableValues({ amp_power: this.powerState })
 	}
@@ -153,7 +151,7 @@ class ModuleInstance extends InstanceBase {
 				break
 		}
 		this.checkFeedbacks('EQState')
-		let varindex = `amp_ch_${ch}_eq_${eq}_bypass`
+		let varindex = `amp_ch_${ch + 1}_eq_${eq}_bypass`
 		this.setVariableValues({ [varindex]: bypass })
 	}
 
@@ -168,7 +166,7 @@ class ModuleInstance extends InstanceBase {
 	setAmpDelayState(ch, state) {
 		this.log('debug', 'Setting Delay Bypass for ' + ch + ' to ' + state)
 		this.ampDelayStateObjs[ch].SetPosition(state).then((v) => {
-			let varindex = `amp_delay_bypass_ch_${ch}`
+			let varindex = `amp_delay_bypass_ch_${ch + 1}`
 			this.setVariableValues({ [varindex]: state })
 		})
 	}
@@ -322,13 +320,13 @@ class ModuleInstance extends InstanceBase {
 			delaystate.GetPosition().then((v) => {
 				this.ampDelayStates[i - 1] = v.item(0) === 1
 				this.checkFeedbacks('DelayState')
-				let varindex = `amp_delay_bypass_ch_${i - 1}`
+				let varindex = `amp_delay_bypass_ch_${i}`
 				this.setVariableValues({ [varindex]: v.item(0) === 1 })
 			})
 			delaystate.OnPositionChanged.subscribe((v) => {
 				this.ampDelayStates[i - 1] = v === 1
 				this.checkFeedbacks('DelayState')
-				let varindex = `amp_delay_bypass_ch_${i - 1}`
+				let varindex = `amp_delay_bypass_ch_${i}`
 				this.setVariableValues({ [varindex]: v === 1 })
 			})
 		}
@@ -676,11 +674,14 @@ class ModuleInstance extends InstanceBase {
 				choices: [
 					{ id: '5D', label: '5D' },
 					{ id: '10D', label: '10D' },
+					{ id: '25D', label: '25D' },
 					{ id: '30D', label: '30D' },
 					{ id: '40D', label: '40D' },
 					{ id: 'D20', label: 'D20' },
+					{ id: 'D25', label: 'D25' },
 					{ id: 'D40', label: 'D40' },
 					{ id: 'D80', label: 'D80' },
+					{ id: 'D90', label: 'D90' },
 					{ id: 'custom', label: 'Custom' },
 				],
 				default: 'D20',

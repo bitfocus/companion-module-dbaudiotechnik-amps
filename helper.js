@@ -284,7 +284,7 @@ export function getEqBandArray(ampEQValues, ch, eq, type) {
 	const result = []
 
 	if (type === '5D') {
-		const startIndex = ch - 1
+		const startIndex = ch
 		const stride = 4
 		const bandCount = 8
 
@@ -305,7 +305,7 @@ export function getEqBandArray(ampEQValues, ch, eq, type) {
 		}
 	} else {
 		// Standard-Amps: Stride = 4, 2 EQs, 16 Bänder pro EQ
-		const startIndex = ch - 1 + (eq - 1) * 64
+		const startIndex = ch + (eq - 1) * 64
 		const stride = 4
 		const bandCount = 16
 

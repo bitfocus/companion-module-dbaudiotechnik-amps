@@ -6,11 +6,14 @@ Specify the IP address of the amp you want to connect to.
 
 - 5D
 - 10D
+- 25D
 - 30D
 - 40D
 - D20
+- D25
 - D40
 - D80
+- D90
 
 ### Available commands for d&b audiotechnik Amps
 

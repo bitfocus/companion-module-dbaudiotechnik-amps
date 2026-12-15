@@ -298,7 +298,7 @@ export function updateA(self) {
 			callback: async (event) => {
 				if (self.ready) {
 					const bandCount = self.config.type === '5D' ? 8 : 16
-					const channelOffset = bandCount
+					const channelOffset = bandCount * (self.config.type === '5D' ? 1 : 2)
 					const bandID = event.options.eqband + event.options.eq * bandCount + event.options.channel * channelOffset
 					self.log(
 						'debug',
@@ -349,7 +349,7 @@ export function updateA(self) {
 			callback: async (event) => {
 				if (self.ready) {
 					const bandCount = self.config.type === '5D' ? 8 : 16
-					const channelOffset = bandCount
+					const channelOffset = bandCount * (self.config.type === '5D' ? 1 : 2)
 					const bandID = 1 + event.options.eq * bandCount + event.options.channel * channelOffset
 
 					for (let band = 0; band < bandCount; band++) {
@@ -479,7 +479,7 @@ export function updateA(self) {
 			callback: async (event) => {
 				if (self.ready) {
 					const bandCount = self.config.type === '5D' ? 8 : 16
-					const channelOffset = bandCount
+					const channelOffset = bandCount * (self.config.type === '5D' ? 1 : 2)
 					const bandID = event.options.eqband + event.options.eq * bandCount + event.options.channel * channelOffset
 					self.log(
 						'debug',
@@ -594,7 +594,7 @@ export function updateA(self) {
 				}
 				const bandCount = self.config.type === '5D' ? 8 : 16
 				const eqData = filterEQData(self, data)
-				const channelOffset = bandCount
+				const channelOffset = bandCount * (self.config.type === '5D' ? 1 : 2)
 				const bandID = event.options.eq * bandCount + event.options.channel * channelOffset
 
 				self.log('debug', 'yes')
