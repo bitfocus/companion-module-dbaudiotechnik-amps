@@ -3,7 +3,7 @@
 	"name": "d&b audiotechnik Amps",
 	"shortname": "d&b-Amps",
 	"description": "Module for controlling d&b audiotechnik Amps",
-	"version": "1.2.1",
+	"version": "2.0.0",
 	"license": "GPL-2.0-only",
 	"repository": "git+https://github.com/bitfocus/companion-module-dbaudiotechnik-amps.git",
 	"bugs": "https://github.com/bitfocus/companion-module-dbaudiotechnik-amps/issues",
@@ -23,25 +23,8 @@
 		"apiVersion": "0.0.0",
 		"entrypoint": "../main.js"
 	},
-	"legacyIds": [
-		"d-und-b-5d",
-		"d-und-b-amps"
-	],
+	"legacyIds": ["d-und-b-5d", "d-und-b-amps"],
 	"manufacturer": "d&b audiotechnik",
-	"products": [
-		"5D",
-		"10D",
-		"30D",
-		"40D",
-		"D20",
-		"D40",
-		"D80"
-	],
-	"keywords": [
-		"Amp",
-		"Amps",
-		"Audio",
-		"d&b",
-		"d&b audiotechnik"
-	]
+	"products": ["5D", "10D", "25D", "30D", "40D", "D20", "D25", "D40", "D80", "D90"],
+	"keywords": ["Amp", "Amps", "Audio", "d&b", "d&b audiotechnik"]
 }

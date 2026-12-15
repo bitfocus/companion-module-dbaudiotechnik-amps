@@ -35,3 +35,5 @@ Updates
 1.1.2 - Fix Mute State Feedback
 <br>
 1.2.0 - Fix EQState feedback, setAmpPower missing type arg for 5D, SeqFrequency typo in OcaFilterDB, switch-case block scope in eqBandToObjKey, destroy() syntax error, replace console.log with this.log in 5D delay, fix label typos in feedbacks and actions
+<br>
+2.0.0 - Add EQ Parameter Variables and Feedbacks | Add support for 25D, D25 and D90 | Simplify Delay Readout and Set | Fix EQ actions not working correctly | Breaking: EQ bypass and delay bypass variables renamed (numbered 1-4)
