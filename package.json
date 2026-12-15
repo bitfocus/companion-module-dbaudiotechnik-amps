@@ -12,7 +12,7 @@
 		"url": "git+https://github.com/bitfocus/companion-module-dbaudiotechnik-amps.git"
 	},
 	"dependencies": {
-		"@companion-module/base": "^1.15.1",
+		"@companion-module/base": "~1.15.1",
 		"aes70": "^1.6.2"
 	},
 	"devDependencies": {
